@@ -1,0 +1,371 @@
+.recording-text {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.audio-player {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.audio-player audio {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* ── 步骤指示器 ── */
+.step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 28px 0 8px;
+  gap: 0;
+}
+
+.step-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-row-2 {
+  margin-top: 8px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.step-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: white;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.step-item.done .step-dot {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: white;
+}
+
+.step-item.active .step-dot {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+  animation: step-pulse 1s ease-in-out infinite;
+}
+
+@keyframes step-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(79, 70, 229, 0); }
+}
+
+.step-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.step-item.done .step-label { color: #16a34a; }
+.step-item.active .step-label { color: var(--primary-color); font-weight: 600; }
+
+/* 失败状态 */
+.step-item.failed .step-dot {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: white;
+  animation: step-failed-pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes step-failed-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
+.step-item.failed .step-label {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* 错误提示 */
+.step-error-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #fef2f2, #fee2e2);
+  border: 1px solid #fca5a5;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.step-error-icon {
+  font-size: 14px;
+}
+
+/* 步骤间连接线 */
+.step-line {
+  width: 32px;
+  height: 2px;
+  background: var(--border-color);
+  margin: 0 4px;
+  transition: background 0.3s;
+  flex-shrink: 0;
+}
+
+.step-item.done + .step-item .step-line,
+.step-item.done .step-line {
+  background: #22c55e;
+}
+
+/* ── 结果标签带图标 ── */
+.result-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.result-label-icon {
+  font-size: 16px;
+}
+
+.result-reason {
+  font-size: 11px;
+  font-weight: 400;
+  color: #9ca3af;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-left: 4px;
+  font-style: italic;
+}
+
+/* ── ASR 文本 ── */
+.asr-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+  border-left: 3px solid var(--primary-color);
+}
+
+/* ── 地址网格 ── */
+.address-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ── 地址卡片 ── */
+.address-card {
+  background: #f9fafb;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.address-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.1);
+}
+
+.address-card-header {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: white;
+  background: linear-gradient(135deg, var(--primary-color), #7c3aed);
+  border-radius: 20px;
+  padding: 3px 10px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.address-raw {
+  margin-bottom: 8px;
+}
+
+.address-raw-label {
+  display: block;
+  font-size: 10px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.address-raw-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.address-geo {
+  border-top: 1px solid var(--border-color);
+  padding-top: 8px;
+}
+
+.address-geo-label {
+  display: block;
+  font-size: 10px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.address-geo-value {
+  font-size: 12px;
+  color: #16a34a;
+  line-height: 1.5;
+  display: block;
+}
+
+.address-coords {
+  display: block;
+  font-size: 11px;
+  color: #9ca3af;
+  font-family: 'Courier New', monospace;
+  margin-top: 2px;
+}
+
+.address-geo-empty {
+  font-size: 12px;
+  color: #f87171;
+  padding-top: 4px;
+}
+
+.address-empty {
+  font-size: 13px;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+.address-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.address-loading-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ── 路线信息卡片 ── */
+.route-info {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.route-info-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border: 1px solid #fbbf24;
+  border-radius: 20px;
+  padding: 8px 16px;
+}
+
+.route-info-icon {
+  font-size: 16px;
+}
+
+.route-info-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #92400e;
+}
+
+/* ── 推荐文本 ── */
+.synthesis-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1f2937;
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  border-left: 4px solid #10b981;
+  line-height: 1.8;
+}
+
+/* ── 音频播放器 ── */
+.audio-player-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+  border-radius: 16px;
+  border: 1px solid #7dd3fc;
+}
+
+.play-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+}
+
+.play-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 24px rgba(16, 185, 129, 0.5);
+}
+
+.play-btn.playing {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+}
+
+.play-btn svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.play-label {
+  font-size: 13px;
+  color: #0ea5e9;
+  font-weight: 500;
+}
