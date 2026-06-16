@@ -10,9 +10,10 @@ node_modules/
 dist/
 *.log
 
-# Environment
+# Environment (保持敏感信息私密)
 .env
 .env.local
+.env.*.local
 
 # Storage (运行时生成的文件)
 Storage/
